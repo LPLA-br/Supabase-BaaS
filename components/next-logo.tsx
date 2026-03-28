@@ -1,3 +1,4 @@
+/** DELETE */
 export function NextLogo() {
   return (
     <svg
