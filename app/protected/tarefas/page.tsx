@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { ScrollArea } from "radix-ui";
 
 import Tarefa from "@/components/tarefa";
-import NovaTarefa from "@/components/novaTarefa";
+import NewTask from "@/components/newTask";
 
 async function UserDetails(): Promise< string > {
   const supabase = await createClient();
@@ -39,7 +39,7 @@ async function GetUserTasksComponentsList() {
 					)
 				}
 			</ScrollArea.Viewport>
-			<NovaTarefa/>
+			<NewTask/>
 		</ScrollArea.Root>
 	);
 }

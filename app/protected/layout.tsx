@@ -29,14 +29,28 @@ export default function ProtectedLayout({
           </div>
         </nav>
 
-				<div className="flex w-full">
-					<nav className="flex-[2] flex flex-col gap-20 p-5 bg-blue-200">
-						<Link href="/protected/tarefas"> Tarefas </Link>
-					</nav>
-					<div className="flex-[3] flex flex-col gap-20 max-w-5xl p-5">
+			<div className="flex w-full min-h-screen bg-background">
+
+				{/* Sidebar */}
+				<nav className=" w-64 shrink-0 flex flex-col p-6 gap-6 bg-blue-100/70 backdrop-blur-sm border-r border-blue-300/30 ">
+					<span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+						Navegação
+					</span>
+					<Link href="/protected/tarefas" className=" px-4 py-2 rounded-lg text-sm font-medium text-foreground hover:bg-blue-300/40 transition-colors " >
+						Tarefas
+					</Link>
+					<Link href="/protected/papagaio/teste" className=" px-4 py-2 rounded-lg text-sm font-medium text-foreground hover:bg-blue-300/40 transition-colors " >
+						Papagaio teste
+					</Link>
+				</nav>
+
+				{/* Conteúdo */}
+				<main className=" flex-1 flex justify-center p-6 md:p-10 ">
+					<div className=" w-full max-w-5xl flex flex-col gap-8 ">
 						{children}
 					</div>
-				</div>
+				</main>
+			</div>
 
         <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
           <p>
