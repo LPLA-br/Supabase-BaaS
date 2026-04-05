@@ -5,12 +5,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { storeNewTask } from "@/actions/storeNewTask";
+import { TaskData } from "@/DTO/taskData";
 
-type TaskData = {
-  titulo: string;
-  descricao: string;
-};
-
+/* TODO: Utilizar ZOD para elaboração de schemas de
+* verificação para o react-hook-form. */
 export default function NewTask() {
   const {
     register,
@@ -22,12 +20,12 @@ export default function NewTask() {
 	const [etapas, setEtapas] = useState<number>(0);
 
   async function onSubmit(data: TaskData) {
-    console.log(data);
-
-    // simulação de envio
-    await new Promise((resolve) => setTimeout(resolve, 500));
-
-    reset();
+		try {
+			console.log("submissão falsa: dados = ", data );
+			//await storeNewTask( data ); //RLS ?
+		} catch ( err ) {
+			console.error( err );
+		}
   }
 
 	if ( etapas === 0 )
@@ -40,7 +38,6 @@ export default function NewTask() {
 	{
 		return (
 			<form
-				action={storeNewTask}
 				onSubmit={handleSubmit(onSubmit)}
 				className="
 					w-full max-w-md

@@ -21,6 +21,9 @@ async function UserDetails(): Promise< null | string > {
 export default function ProtectedPage() {
   return (
 		<div className="flex-1 w-full flex flex-col gap-8 px-4 md:px-8 py-6">
+			<Suspense>
+				<UserDetails />
+			</Suspense>
 
 			<div className="w-full max-w-2xl">
 				<div className="
@@ -49,7 +52,6 @@ export default function ProtectedPage() {
 					<span className="leading-relaxed">
 						Página protegida por credenciais JWT
 					</span>
-
 				</div>
 			</div>
 
@@ -59,8 +61,5 @@ export default function ProtectedPage() {
 
 /*
 // UserDetails como componente dentro de Suspense
-<Suspense>
-	<UserDetails />
-</Suspense>
 * */
 
